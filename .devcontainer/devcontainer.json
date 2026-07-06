@@ -1,0 +1,35 @@
+{
+  "image": "varmiral/go-dev:trixie",
+  // "build": {
+  //   "dockerfile": "Dockerfile",
+  //   "target": "development"
+  // },
+  "initializeCommand": [
+    "bash",
+    ".devcontainer/build-devcontainer.sh",
+    "varmiral/go-dev:trixie"
+  ],
+  "runArgs": ["--name", "${localWorkspaceFolderBasename}"],
+  "updateRemoteUserUID": false,
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "HISTCONTROL": "ignoreboth",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "GOPRIVATE": "github.com/varmiral"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ]
+    }
+  },
+  "mounts": [
+    {
+      "source": "go-cache-devcontainer",
+      "target": "/home/vscode/go/pkg/mod",
+      "type": "volume"
+    }
+  ]
+}
